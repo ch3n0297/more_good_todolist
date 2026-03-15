@@ -1,0 +1,23 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+.vite
+
+# Backend
+backend/.next
+backend/data
+backend/backend/data
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Frontend
+frontend/dist
+
+# OS / Editor
+.DS_Store
+
+# Roo / local config
+.roo/
