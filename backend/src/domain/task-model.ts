@@ -2,6 +2,10 @@ import type {
   ClassifyBy,
   CreateTaskInput,
   GroupUnit,
+  JobRetryEvent,
+  JobRun,
+  Notification,
+  NotificationListStatus,
   Priority,
   SortOrder,
   Task,
@@ -22,6 +26,7 @@ export interface TaskRepository {
     createdAt: string
     startedAt: string | null
     completedAt: string | null
+    dueAt: string | null
     elapsedSeconds: number
     updatedAt: string
     runningSince: string | null
@@ -34,6 +39,34 @@ export interface TaskRepository {
   list(): Array<Task & { runningSince?: string | null }>
 }
 
+export interface NotificationRepository {
+  create(notification: Notification): Notification
+
+  findByDedupeKey(dedupeKey: string): Notification | null
+
+  list(options?: {
+    status?: NotificationListStatus
+    kind?: Notification['kind']
+    limit?: number
+  }): Notification[]
+
+  markRead(id: string, readAt: string): Notification | null
+}
+
+export interface JobRunRepository {
+  create(jobRun: JobRun): JobRun
+
+  save(jobRun: JobRun): JobRun
+
+  listRecent(limit: number): JobRun[]
+}
+
+export interface JobRetryEventRepository {
+  create(event: JobRetryEvent): JobRetryEvent
+
+  listByJobRunId(jobRunId: string): JobRetryEvent[]
+}
+
 export interface CreateTaskPayload extends CreateTaskInput {}
 
 export interface ListTasksPayload {
@@ -42,4 +75,3 @@ export interface ListTasksPayload {
   order: SortOrder
   groupUnit: GroupUnit
 }
-

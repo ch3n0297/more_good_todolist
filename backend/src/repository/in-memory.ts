@@ -16,6 +16,7 @@ export class InMemoryTaskRepository implements TaskRepository {
     createdAt: string
     startedAt: string | null
     completedAt: string | null
+    dueAt: string | null
     elapsedSeconds: number
     updatedAt: string
     runningSince: string | null
@@ -29,6 +30,7 @@ export class InMemoryTaskRepository implements TaskRepository {
       createdAt: input.createdAt,
       startedAt: input.startedAt,
       completedAt: input.completedAt,
+      dueAt: input.dueAt,
       elapsedSeconds: input.elapsedSeconds,
       updatedAt: input.updatedAt,
       runningSince: input.runningSince,
@@ -64,4 +66,3 @@ export class InMemoryTaskRepository implements TaskRepository {
     return publicTask
   }
 }
-

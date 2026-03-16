@@ -55,6 +55,7 @@ export class TaskService {
       createdAt: nowIso,
       startedAt: null,
       completedAt: null,
+      dueAt: this.normalizeDueAt(payload.dueAt),
       elapsedSeconds: 0,
       updatedAt: nowIso,
       runningSince: null,
@@ -245,9 +246,21 @@ export class TaskService {
     return task
   }
 
+  private normalizeDueAt(dueAt: string | null | undefined): string | null {
+    if (dueAt == null) {
+      return null
+    }
+
+    const parsed = new Date(dueAt)
+    if (Number.isNaN(parsed.getTime())) {
+      throw new AppError(400, 'invalid_request', 'Invalid dueAt', { dueAt })
+    }
+
+    return toIso(parsed)
+  }
+
   private stripRuntime(task: TaskWithRuntime): Task {
     const { runningSince: _runningSince, ...publicTask } = task
     return publicTask
   }
 }
-

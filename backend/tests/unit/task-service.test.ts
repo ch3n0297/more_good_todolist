@@ -31,6 +31,7 @@ describe('TaskService', () => {
       description: 'Read all architecture docs',
       priority: 'high',
     })
+    expect(created.dueAt).toBeNull()
 
     clock.enqueue('2026-03-03T00:00:10.000Z')
     const started = service.startTask(created.id)
@@ -76,6 +77,22 @@ describe('TaskService', () => {
     )
   })
 
+  it('should normalize dueAt during task creation', () => {
+    const repo = new InMemoryTaskRepository()
+    const clock = new FakeClock()
+    const service = new TaskService(repo, clock)
+
+    clock.enqueue('2026-03-03T00:00:00.000Z')
+    const created = service.createTask({
+      title: 'Prepare reminder',
+      description: 'Create a task with due time',
+      priority: 'medium',
+      dueAt: '2026-03-05T08:15:00+08:00',
+    })
+
+    expect(created.dueAt).toBe('2026-03-05T00:15:00.000Z')
+  })
+
   it('should group by completedAt and exclude unfinished tasks', () => {
     const repo = new InMemoryTaskRepository()
     const clock = new FakeClock()
@@ -116,4 +133,3 @@ describe('TaskService', () => {
     expect(grouped.groups[0]?.items).toHaveLength(1)
   })
 })
-
